@@ -13,13 +13,6 @@ config AP6XXX
 	  If you choose to build a module, it'll be called dhd. Say M if
 	  unsure.
 
-config BCMDHD
-	tristate "Broadcom FullMAC wireless cards support"
-	default AP6XXX
-	help
-	  This module adds support for wireless adapters based on
-	  Broadcom FullMAC chipset.
-
 choice
 	prompt "Enable Chip Interface"
 	depends on BCMDHD
