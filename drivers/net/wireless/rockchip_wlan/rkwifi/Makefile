@@ -3,6 +3,7 @@
 # (gwl)
 
 obj-$(CONFIG_AP6XXX) += bcmdhd/
+obj-$(CONFIG_RTL8821CS) += rtl8821cs/
 
 .PHONY: clean
 

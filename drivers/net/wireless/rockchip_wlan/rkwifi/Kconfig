@@ -13,6 +13,13 @@ config AP6XXX
 	  If you choose to build a module, it'll be called dhd. Say M if
 	  unsure.
 
+config BCMDHD
+	tristate "Broadcom FullMAC wireless cards support"
+	default AP6XXX
+	help
+	  This module adds support for wireless adapters based on
+	  Broadcom FullMAC chipset.
+
 choice
 	prompt "Enable Chip Interface"
 	depends on BCMDHD
@@ -54,3 +61,15 @@ config BCMDHD_STATIC_IF
 	bool "Enable wlan1 support"
 	help
 	  default to add wlan1 interface
+
+config RTL8821CS
+	tristate "Realtek 8821C SDIO WiFi"
+	depends on MMC
+	select CFG80211
+	select WEXT_PRIV
+	help
+	  This is the driver for Realtek RTL8821CS 802.11ac USB/SDIO
+	  WiFi cards. This driver supports both STA and AP mode.
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called 8821cs. Say M if unsure.
